@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('./partials/head.ejs') %>
+    <title><%=blog.title%></title>
+</head>
+<body>
+    <%- include('./partials/nav.ejs') %>
+    <div class="container mt-4">
+        <h1><%=blog.title%></h1>
+        <img src="<%= blog.coverImageUrl %>" width="500px"/>
+        <pre class="mt-3"><%= blog.body %></pre>
+    </div>
+    <div class="container mt-4 d-flex align-items-center">
+        <% if (blog.createdBY) { %>
+            <img src="<%= blog.createdBY.profileImageUrl %>" width="50px" style="border-radius: 50%; margin-right: 15px;" />
+            <h5 class="mb-0"><%= blog.createdBY.fullName %></h5>
+        <% } else { %>
+            <h5 class="mb-0">Unknown Author</h5>
+        <% } %>
+    </div>
+    <div class="container mt-3">
+        <h1>Comments (<%= comments.length %>)</h1>
+        <% if (locals.user) { %>
+         <form action="/blog/comment/<%=blog._id%>" method="post">
+            <div class="mb-3">
+                <input
+                    type="text"
+                    name="content"
+                    class="form-contr   ol"
+                    placeholder="Enter your comment"
+                />
+                <button class="btn btn-sm btn-primary mt-2" type="submit">Submit</button>
+            </div>
+        </form>
+        <% } %>
+        <div class="mt-3">
+            <% comments.forEach(comment => { %>
+                <div class="mt-3 d-flex align-items-center">
+                    <img src="<%= comment.commentBy.profileImageUrl %>" width="50px" style="border-radius: 50%; margin-right: 15px;" />
+                    <h6 class="mb-0 me-2"><%= comment.commentBy.fullName %>:</h6>
+                    <pre class="mb-0"><%= comment.content %></pre>
+                </div>
+            <% }) %>
+        </div>
+    </div>
+    <%- include('./partials/scripts.ejs') %>
+   </body>
+</html>
